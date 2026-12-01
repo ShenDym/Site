@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!--
+  INDEX.HTML = THE STRUCTURE (the "what" is on the page)
+
+  HTML is made of ELEMENTS written as tags:
+      <tagname attribute="value">content</tagname>
+  Tags usually come in pairs (opening <p> and closing </p>) and can be nested.
+  Search this file for "EDIT:" to find everything you should personalize.
+-->
+<html lang="en">
+
+<head>
+  <!-- The <head> holds information ABOUT the page. Nothing here is shown on the page itself. -->
+  <meta charset="UTF-8" />
+
+  <!-- Makes the site scale properly on phones. Don't remove this. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- EDIT: the title shows in the browser tab and in Google results. -->
+  <title>Your Name | Your Profession</title>
+
+  <!-- EDIT: the description is the snippet Google may show under your title. -->
+  <meta name="description" content="Portfolio of Your Name: a short sentence about what you do." />
+
+  <!-- Connects the CSS file. "href" is the path to the file (same folder here). -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- "defer" loads the JavaScript file without blocking the page from showing. -->
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- The <body> holds everything visible. Each <section> below is one block of the page. -->
+
+  <!-- ============ NAVIGATION BAR ============ -->
+  <!-- <header> and <nav> are "semantic" tags: they describe their purpose, which helps
+       screen readers and search engines. They look like plain boxes until CSS styles them. -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="#top" class="logo">YN</a> <!-- EDIT: your initials or name -->
+
+      <!-- The button below only appears on phones (see CSS). JavaScript opens/closes the menu. -->
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">☰</button>
+
+      <!-- Links starting with # jump to the element with that id further down the page.
+           href="#about" scrolls to <section id="about">. -->
+      <ul id="nav-links" class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">🌙</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO (the first thing people see) ============ -->
+    <section class="hero container">
+      <p class="eyebrow">Hi, I'm</p>
+      <h1>Your Name</h1> <!-- EDIT. <h1> = the main heading; use only one per page. -->
+      <p class="tagline">
+        <!-- EDIT: one sentence on what you do and what you're good at. -->
+        I'm a [your profession] focused on [your specialty]. I like building [things you enjoy making].
+      </p>
+      <div class="hero-buttons">
+        <!-- class="btn" lets CSS style it as a button; "btn-outline" adds a variation. -->
+        <a href="#projects" class="btn">See my work</a>
+        <a href="#contact" class="btn btn-outline">Get in touch</a>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="container">
+      <h2>About</h2>
+      <div class="about-grid">
+        <div>
+          <!-- EDIT: write 2-3 short paragraphs. <p> = paragraph. -->
+          <p>
+            Write a short intro: who you are, what you do, what you're working on now.
+          </p>
+          <p>
+            Add what drives you, your background, or what you're looking for next.
+          </p>
+        </div>
+
+        <!-- <ul> = bullet list, <li> = one item in the list. -->
+        <ul class="skills">
+          <!-- EDIT: replace with your real skills/tools. Add or delete <li> lines freely. -->
+          <li>Skill or tool one</li>
+          <li>Skill or tool two</li>
+          <li>Skill or tool three</li>
+          <li>Skill or tool four</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="container">
+      <h2>Projects</h2>
+
+      <!-- Filter buttons. "data-filter" is a custom attribute that JavaScript reads. -->
+      <div class="filters">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="software">Software</button>
+        <button class="filter" data-filter="research">Research</button>
+        <!-- EDIT: rename categories, but keep each value matching the data-category below. -->
+      </div>
+
+      <div class="card-grid">
+        <!-- ONE PROJECT CARD. To add a project, copy from <article> to </article> and edit it. -->
+        <article class="card" data-category="software">
+          <!-- Optional image: put a file in an "images" folder and point src at it.
+               "alt" describes the image for screen readers: always fill it in.
+          <img src="images/project1.png" alt="Screenshot of Project One" />
+          -->
+          <h3>Project One</h3> <!-- EDIT -->
+          <p>One or two sentences: what it is, what problem it solves, what you did.</p>
+          <ul class="tags">
+            <li>Python</li>
+            <li>SQL</li>
+          </ul>
+          <!-- target="_blank" opens in a new tab; rel="noopener" is a security best practice for that. -->
+          <a href="https://github.com/your-username/project-one" target="_blank" rel="noopener">View project →</a>
+        </article>
+
+        <article class="card" data-category="research">
+          <h3>Project Two</h3>
+          <p>Describe the project, your role, and the outcome (numbers help: "cut runtime by 40%").</p>
+          <ul class="tags">
+            <li>C++</li>
+            <li>Analysis</li>
+          </ul>
+          <a href="#" target="_blank" rel="noopener">View project →</a>
+        </article>
+
+        <article class="card" data-category="software">
+          <h3>Project Three</h3>
+          <p>Describe the project, your role, and the outcome.</p>
+          <ul class="tags">
+            <li>JavaScript</li>
+            <li>HTML/CSS</li>
+          </ul>
+          <a href="#" target="_blank" rel="noopener">View project →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section id="experience" class="container">
+      <h2>Experience</h2>
+      <div class="timeline">
+        <!-- EDIT: one block per role, education entry, or milestone. Copy/paste to add more. -->
+        <div class="timeline-item">
+          <span class="date">2025 – Present</span>
+          <h3>Job Title · Organization</h3>
+          <p>One or two lines on what you did and achieved.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="date">2021 – 2025</span>
+          <h3>Degree · University</h3>
+          <p>Focus area, honors, relevant coursework or research.</p>
+        </div>
+      </div>
+
+      <!-- EDIT: put your resume PDF in the same folder. "download" makes the browser save it. -->
+      <a href="resume.pdf" class="btn btn-outline" download>Download resume (PDF)</a>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="container">
+      <h2>Contact</h2>
+      <p>Interested in working together or just want to chat? Reach out.</p>
+      <ul class="contact-links">
+        <!-- "mailto:" opens the visitor's email app. -->
+        <li><a href="mailto:you@example.com">you@example.com</a></li> <!-- EDIT -->
+        <li><a href="https://www.linkedin.com/in/your-handle" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <!-- The year is filled in automatically by script.js. -->
+    <p>© <span id="year"></span> Your Name. Built by hand with HTML, CSS and JavaScript.</p>
+  </footer>
+</body>
+
+</html>
